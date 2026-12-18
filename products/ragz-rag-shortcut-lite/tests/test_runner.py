@@ -51,12 +51,14 @@ class RetrievalTests(unittest.TestCase):
             module.select_pages(self.root, "sales-email")
 
     def test_traversal_rejected(self):
-        outside = self.root.parent / "outside.md"
+        outside = self.root.parent / f"{self.root.name}-outside.md"
         outside.write_text("private", encoding="utf-8")
-        self.write_map("../outside.md")
-        with self.assertRaises(module.RetrievalError):
-            module.select_pages(self.root, "sales-email")
-        outside.unlink()
+        try:
+            self.write_map(f"../{outside.name}")
+            with self.assertRaises(module.RetrievalError):
+                module.select_pages(self.root, "sales-email")
+        finally:
+            outside.unlink(missing_ok=True)
 
     def test_absolute_path_rejected(self):
         self.write_map(str(self.root / "notes" / "sales.md"))
@@ -69,8 +71,7 @@ class RetrievalTests(unittest.TestCase):
             module.select_pages(self.root, "sales-email")
 
     def test_symlink_escape_rejected(self):
-        outside_dir = Path(self.tmp.name).parent
-        outside = outside_dir / (Path(self.tmp.name).name + "-outside.md")
+        outside = self.root.parent / f"{self.root.name}-symlink-outside.md"
         outside.write_text("private", encoding="utf-8")
         link = self.root / "notes" / "escape.md"
         try:
