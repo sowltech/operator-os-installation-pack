@@ -46,6 +46,7 @@ class RetrievalTests(unittest.TestCase):
             module.select_pages(self.root, "unknown")
 
     def test_missing_map_rejected(self):
+        self.write_map("notes/sales.md")
         self.map.unlink()
         with self.assertRaises(module.RetrievalError):
             module.select_pages(self.root, "sales-email")
