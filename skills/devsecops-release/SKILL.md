@@ -24,6 +24,12 @@ clean tree, fresh changelog.
 One line per check, prefixed `[ok]` or `[FAIL]`. Exit 0 on all pass, exit 1
 on any failure.
 
+## Trust assumption
+
+The skill runs `make lint` and `make test` in the target repo, which executes
+that repo's Makefile (and anything it invokes). Run it only against
+repositories you trust; never against untrusted or third-party checkouts.
+
 ## Guardrails
 
 - Read-only against the repo
