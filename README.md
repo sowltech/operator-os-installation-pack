@@ -57,6 +57,13 @@ Follow `docs/DELIVERY_SOP.md`. The high level is:
    baseline.
 7. Handover — train the client per `docs/DELIVERY_SOP.md` phase 7.
 
+## Running the script tests
+
+```bash
+pip install -r requirements.txt
+python3 -m unittest discover scripts
+```
+
 ## Skill identity and collision notes (confirmed 2026-07-18)
 
 Two of the six skills carry a `name:` frontmatter field distinct from their

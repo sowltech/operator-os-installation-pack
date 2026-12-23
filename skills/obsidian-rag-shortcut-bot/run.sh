@@ -37,8 +37,21 @@ if [[ -z "$MATCH" ]]; then
     exit 2
 fi
 
+VAULT_REAL=$(realpath -e -- "$VAULT")
+
 printf '%s\n' "$MATCH" | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
     | sed 's/^`//;s/`$//' \
-    | awk 'NF > 0'
+    | awk 'NF > 0' | while IFS= read -r page; do
+    if [[ "$page" == /* || "$page" == ".." || "$page" == ../* || "$page" == */../* || "$page" == */.. || "$page" != *.md ]]; then
+        echo "rejected unsafe page path: $page" >&2
+        exit 3
+    fi
+    # Existing pages must resolve inside the vault (blocks symlink escapes).
+    if resolved=$(realpath -e -- "$VAULT/$page" 2>/dev/null) && [[ "$resolved" != "$VAULT_REAL"/* ]]; then
+        echo "rejected out-of-vault page path: $page" >&2
+        exit 3
+    fi
+    printf '%s\n' "$page"
+done
 
 exit 0

@@ -18,7 +18,7 @@ at that moment. Fill out before distribution.
 - [ ] All Markdown files render in a standard previewer
 - [ ] All shell scripts pass `bash -n`
 - [ ] The demo vault skeleton round-trips through
-      `python3 scripts/check_audit_row.py --log examples/demo-client-vault/90_AUDIT/audit-log.md`
+      `python3 scripts/check_witness_row.py --log examples/demo-client-vault/90_AUDIT/audit-log.md`
 
 ## Contents at release
 

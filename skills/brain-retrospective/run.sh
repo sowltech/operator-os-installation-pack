@@ -50,11 +50,11 @@ since_iso() {
         date -d "$SINCE" +%Y-%m-%d
     else
         python3 -c "
-import datetime, re
-m = re.match(r'(\d+)\s+days?\s+ago', '$SINCE'.strip())
+import datetime, re, sys
+m = re.match(r'(\d+)\s+days?\s+ago', sys.argv[1].strip())
 n = int(m.group(1)) if m else 14
 print((datetime.date.today() - datetime.timedelta(days=n)).isoformat())
-"
+" "$SINCE"
     fi
 }
 

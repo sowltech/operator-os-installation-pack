@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # devsecops-release — lint + test + clean tree + fresh changelog.
+#
+# TRUST ASSUMPTION: runs `make lint` / `make test` from the target repo, so it
+# executes that repo's Makefile code. Only run it against repositories you trust.
 
 set -euo pipefail
 

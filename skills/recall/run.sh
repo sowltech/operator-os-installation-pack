@@ -22,10 +22,15 @@ if [[ -f "$IGNORE_FILE" ]]; then
     while IFS= read -r pattern; do
         [[ -z "$pattern" ]] && continue
         [[ "$pattern" =~ ^# ]] && continue
+        # Only plain directory names: no options, separators, or traversal.
+        if [[ ! "$pattern" =~ ^[A-Za-z0-9_][A-Za-z0-9_.*?-]*$ || "$pattern" == *..* ]]; then
+            echo "ignoring invalid .recallignore entry: $pattern" >&2
+            continue
+        fi
         EXCLUDES+=(--exclude-dir="$pattern")
     done < "$IGNORE_FILE"
 fi
 
-grep -rli "${EXCLUDES[@]}" --include='*.md' "$QUERY" "$VAULT" 2>/dev/null || true
+grep -rli ${EXCLUDES[@]+"${EXCLUDES[@]}"} --include='*.md' -e "$QUERY" -- "$VAULT" 2>/dev/null || true
 
 exit 0
